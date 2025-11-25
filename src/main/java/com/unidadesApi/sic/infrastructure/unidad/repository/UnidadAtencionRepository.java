@@ -30,4 +30,11 @@ public interface UnidadAtencionRepository extends JpaRepository<UnidadAtencion, 
            nativeQuery = false)
     List<UnidadAtencion> findByIdTipoUnidadOptional(@Param("idTipoUnidad") Long idTipoUnidad);
 
+     @Query("SELECT u FROM UnidadAtencion u " +
+           "WHERE u.estado = :estado " +
+           "AND (:idTipoUnidad IS NULL OR u.idTipoUnidad = :idTipoUnidad)")
+    List<UnidadAtencion> findActivasByTipoOptional(
+            @Param("estado") BigDecimal estado,
+            @Param("idTipoUnidad") Long idTipoUnidad);
+
 }

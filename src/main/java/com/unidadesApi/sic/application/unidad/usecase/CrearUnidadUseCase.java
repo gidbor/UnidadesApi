@@ -15,8 +15,8 @@ import com.unidadesApi.sic.application.unidad.dto.request.CrearUnidadRequest;
 import com.unidadesApi.sic.application.unidad.dto.response.UnidadResponse;
 import com.unidadesApi.sic.application.unidad.mapper.UnidadAtencionMapper;
 import com.unidadesApi.sic.domain.unidad.model.UnidadAtencion;
+import com.unidadesApi.sic.domain.unidad.service.UnidadService;
 import com.unidadesApi.sic.infrastructure.unidad.feignClient.ParametricasApiFeignClient;
-import com.unidadesApi.sic.infrastructure.unidad.repository.UnidadAtencionRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -25,7 +25,7 @@ import lombok.RequiredArgsConstructor;
 public class CrearUnidadUseCase {
 
     @Autowired
-    private final UnidadAtencionRepository unidadAtencionRepository;
+    private final UnidadService unidadService;
 
     @Autowired
     private final UnidadAtencionMapper unidadAtencionMapper;
@@ -41,11 +41,6 @@ public class CrearUnidadUseCase {
         PlPaisDTO pais = parametricasApiFeignClient.getPais(request.getIdPais());
         PlDepartamentoDTO departamento = parametricasApiFeignClient.getDepartamento(request.getIdDepartamento());
         PlCiudadDTO ciudad = parametricasApiFeignClient.getCiudad(request.getIdCiudad());
-
-        // Aquí podríamos hacer validaciones adicionales de negocio:
-        // - validar que estado == 1 (activo)
-        // - validar que ciudad pertenece al departamento, etc.
-        // De momento asumimos que si Feign no lanza excepción, el dato es válido.
 
         // ===== 2. Construcción de la entidad =====
         UnidadAtencion unidad = new UnidadAtencion();
@@ -67,13 +62,13 @@ public class CrearUnidadUseCase {
         unidad.setNombreCoordinador(request.getNombreCoordinador());
 
         // Estado por defecto: ACTIVO (1)
-        unidad.setEstado(BigDecimal.ONE);
+        unidad.setEstado(request.getEstado() != null ? request.getEstado() : BigDecimal.ONE);
 
         // Fecha de creación en el backend
         unidad.setFechaCreacion(OffsetDateTime.now());
 
         // ===== 3. Persistencia =====
-        UnidadAtencion unidadGuardada = unidadAtencionRepository.save(unidad);
+        UnidadAtencion unidadGuardada = unidadService.guardar(unidad);
 
         // ===== 4. Mapeo a respuesta =====
         return unidadAtencionMapper.toDto(unidadGuardada);

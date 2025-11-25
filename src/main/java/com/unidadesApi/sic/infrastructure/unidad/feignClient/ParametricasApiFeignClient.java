@@ -15,7 +15,6 @@ import com.unidadesApi.sic.config.FeignConfig;
 /**
  * Cliente Feign hacia el microservicio de Paramétricas.
  * 
- * Usamos los mismos paths que expone parametricas:
  *  - /api/plPaiss
  *  - /api/plDepartamentos
  *  - /api/plCiudads

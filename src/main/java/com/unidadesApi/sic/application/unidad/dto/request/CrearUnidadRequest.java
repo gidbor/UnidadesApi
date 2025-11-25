@@ -1,5 +1,7 @@
 package com.unidadesApi.sic.application.unidad.dto.request;
 
+import java.math.BigDecimal;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -62,6 +64,8 @@ public class CrearUnidadRequest {
 
     @Size(max = 255)
     private String nombreCoordinador;
+
+    private BigDecimal estado;
 
 
     // Por ahora NO exponemos nombreCoordinador en el request:
