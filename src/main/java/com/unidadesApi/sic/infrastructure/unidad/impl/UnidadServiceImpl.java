@@ -53,4 +53,18 @@ public class UnidadServiceImpl implements UnidadService {
     public List<UnidadAtencion> listarActivasPorTipo(Long idTipoUnidad) {
         return unidadAtencionRepository.findActivasByTipoOptional(BigDecimal.ONE, idTipoUnidad);
     }
+
+    @Override
+    public boolean existePorNombre(String nombreUnidad) {
+    return unidadAtencionRepository.existsByNombreUnidadAtencionIgnoreCase(nombreUnidad);
+    }
+
+    @Override
+    public boolean existePorNombreEnOtraUnidad(String nombreUnidad, Long idUnidadAtencion) {
+        return unidadAtencionRepository
+                .existsByNombreUnidadAtencionIgnoreCaseAndIdUnidadAtencionNot(
+                        nombreUnidad,
+                        idUnidadAtencion
+                );
+    }
 }

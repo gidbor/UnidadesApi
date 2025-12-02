@@ -17,7 +17,10 @@ import com.unidadesApi.sic.application.unidad.mapper.UnidadAtencionMapper;
 import com.unidadesApi.sic.domain.unidad.model.UnidadAtencion;
 import com.unidadesApi.sic.domain.unidad.service.UnidadService;
 import com.unidadesApi.sic.infrastructure.unidad.feignClient.ParametricasApiFeignClient;
+import com.unidadesApi.sic.shared.exception.ParametricaNotFoundException;
+import com.unidadesApi.sic.shared.exception.UnidadAlreadyExistsException;
 
+import feign.FeignException;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -36,7 +39,15 @@ public class CrearUnidadUseCase {
     @Transactional
     public UnidadResponse ejecutar(CrearUnidadRequest request) {
 
+
+        // 0. Validar nombre duplicado
+        if (unidadService.existePorNombre(request.getNombreUnidadAtencion())) {
+        throw new UnidadAlreadyExistsException(request.getNombreUnidadAtencion());
+        }
+
         // ===== 1. Validaciones/consultas a catálogos (paramétricas) =====
+
+        try {
         PlTipoUnidadDTO tipoUnidad = parametricasApiFeignClient.getTipoUnidad(request.getIdTipoUnidad());
         PlPaisDTO pais = parametricasApiFeignClient.getPais(request.getIdPais());
         PlDepartamentoDTO departamento = parametricasApiFeignClient.getDepartamento(request.getIdDepartamento());
@@ -65,13 +76,24 @@ public class CrearUnidadUseCase {
         unidad.setEstado(request.getEstado() != null ? request.getEstado() : BigDecimal.ONE);
 
         // Fecha de creación en el backend
-        unidad.setFechaCreacion(OffsetDateTime.now());
+        //unidad.setFechaCreacion(OffsetDateTime.now());
 
         // ===== 3. Persistencia =====
         UnidadAtencion unidadGuardada = unidadService.guardar(unidad);
 
         // ===== 4. Mapeo a respuesta =====
         return unidadAtencionMapper.toDto(unidadGuardada);
+         } catch (FeignException.NotFound e) {
+        throw new ParametricaNotFoundException(
+            "Alguno de los catálogos enviados no existe en Paramétricas. " +
+            "Verifique tipoUnidad, país, departamento, ciudad y localidad."
+        );
+    } catch (FeignException e) {
+        // Cualquier otro error desde Paramétricas lo tratamos también como 400
+        throw new ParametricaNotFoundException(
+            "Error al consultar las paramétricas: " + e.getMessage()
+        );
+    }
     }
 
 }

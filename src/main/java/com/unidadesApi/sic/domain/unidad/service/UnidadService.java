@@ -14,5 +14,9 @@ public interface UnidadService {
     List<UnidadAtencion> listarPorTipo(Long idTipoUnidad);
     List<UnidadAtencion> listarActivasPorTipo(Long idTipoUnidad);
 
+    boolean existePorNombre(String nombreUnidad);
+
+    boolean existePorNombreEnOtraUnidad(String nombreUnidad, Long idUnidadAtencion);
+
     // TODO:  Más adelante añadir filtros: por ciudad, por tipo, por estado, etc.
 }

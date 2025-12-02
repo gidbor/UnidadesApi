@@ -1,11 +1,5 @@
 #!/bin/bash
 
-# Ruta de trabajo (con comillas por los espacios en "Program Files")
-RUTA="/Program Files/Git/SGRNPC"
-
-echo "📂 Creando carpeta en: $RUTA"
-mkdir -p "$RUTA"
-chmod 777 "$RUTA"
 
 # Crear la red personalizada con subnet (si no existe)
 NETWORK_NAME="network-sic-rnpc"

@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -70,7 +72,8 @@ public class UnidadAtencion implements Serializable {
     @Column(name = "TELEFONO", length = 50)
     private String telefono;
 
-    @Column(name = "FECHA_CREACION", nullable = false)
+    @CreationTimestamp
+    @Column(name = "FECHA_CREACION", updatable = false, nullable = false)
     private OffsetDateTime fechaCreacion;
 
 }

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.unidadesApi.sic.application.unidad.dto.feign.PlPaisDTO;
 import com.unidadesApi.sic.application.unidad.dto.feign.PlDepartamentoDTO;
+import com.unidadesApi.sic.application.unidad.dto.feign.PlFuncionarioDTO;
 import com.unidadesApi.sic.application.unidad.dto.feign.PlCiudadDTO;
 import com.unidadesApi.sic.application.unidad.dto.feign.PlTipoUnidadDTO;
 import com.unidadesApi.sic.config.FeignConfig;
@@ -58,5 +59,13 @@ public interface ParametricasApiFeignClient {
 
     @GetMapping("/api/plTipoUnidades/{idTipoUnidad}")
     PlTipoUnidadDTO getTipoUnidad(@PathVariable("idTipoUnidad") Long idTipoUnidad);
+
+       // ========= FUNCIONARIOS =========
+
+    @GetMapping("/api/plFuncionarios")
+    List<PlFuncionarioDTO> getFuncionarios();
+
+    @GetMapping("/api/plFuncionarios/{idFuncionario}")
+    PlFuncionarioDTO getFuncionario(@PathVariable("idFuncionario") Long idFuncionario);
 
 }
