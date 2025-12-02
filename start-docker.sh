@@ -42,13 +42,7 @@ docker build -t $IMAGE_NAME . > docker_build.log 2>&1
 
 # Iniciar contenedor con IP fija
 echo "🚀 Iniciando contenedor $CONTAINER_NAME..."
-docker run -d --restart always \
-    -v "$RUTA:/SGRNPC" \
-    --network $NETWORK_NAME \
-    --ip $CONTAINER_IP \
-    -p $PORT_DOCKER:$PORT_CONTAINER \
-    --name $CONTAINER_NAME \
-    $IMAGE_NAME
+docker run -d --restart always --network $NETWORK_NAME --ip $CONTAINER_IP -p $PORT_DOCKER:$PORT_CONTAINER --name $CONTAINER_NAME $IMAGE_NAME
 
 
 echo "🚀 Iniciando contenedor $CONTAINER_NAME..."
